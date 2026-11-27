@@ -1,0 +1,25 @@
+{
+  "name": "ux-ui-elite",
+  "description": "UX UI Elite: a full UI and UX design studio as a Claude Code plugin. Designs, builds, audits and critiques interfaces with measured evidence and an anti-slop gate.",
+  "owner": {
+    "name": "FakharEAli",
+    "url": "https://github.com/FakharEAli"
+  },
+  "plugins": [
+    {
+      "name": "ux-ui-elite",
+      "source": "./plugins/ux-ui-elite",
+      "description": "19 skills, 11 agents and 7 commands for UI and UX from brief to ship: intake, research, architecture, direction, systems, build, accessibility, anti-slop, audit and critique.",
+      "version": "1.1.1",
+      "category": "design",
+      "keywords": [
+        "ui",
+        "ux",
+        "design",
+        "audit",
+        "accessibility",
+        "anti-slop"
+      ]
+    }
+  ]
+}

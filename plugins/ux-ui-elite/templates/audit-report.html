@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI audit: {{surface}}</title>
+<style>
+  :root {
+    --bg: #fbfbfa; --surface: #ffffff; --ink: #1b1c1e; --muted: #5d6066; --line: #e3e3e0;
+    --p0: #b42318; --p1: #b54708; --p2: #475467; --p3: #667085; --accent: #0b6e4f;
+    --measure: 68ch; color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151618; --surface: #1d1f22; --ink: #ececea; --muted: #a3a6ab; --line: #2e3135;
+            --p0: #f97066; --p1: #fdb022; --p2: #98a2b3; --p3: #98a2b3; --accent: #4fc39a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 20px 96px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance; }
+  h2 { font-size: 22px; line-height: 1.3; margin: 56px 0 16px; letter-spacing: -0.01em; }
+  p, li { max-width: var(--measure); }
+  .meta { color: var(--muted); font-size: 14px; }
+  .verdict { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; margin-top: 32px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .score { font-size: 56px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score small { font-size: 20px; color: var(--muted); font-weight: 500; }
+  .band { font-weight: 600; margin: 0 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sev { font-weight: 700; font-size: 12px; letter-spacing: 0.04em; }
+  .P0 { color: var(--p0); } .P1 { color: var(--p1); } .P2 { color: var(--p2); } .P3 { color: var(--p3); }
+  .shots { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; align-items: start; }
+  .shots img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  figure { margin: 0; } figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  ol.top li { margin-bottom: 12px; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 720px) { .verdict, .shots { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } main { padding: 0; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="meta">UX UI Elite audit · {{YYYY-MM-DD}} · {{auditor}}</p>
+  <h1>{{surface}}</h1>
+  <p class="meta">Screens: {{list}}. Widths: 375, 768, 1440. Context: {{users, primary task, goal}}.</p>
+
+  <section class="verdict" aria-label="Verdict">
+    <div class="score">{{score}}<small>/10</small></div>
+    <div>
+      <p class="band">{{band}}</p>
+      <p>{{two-sentence verdict}}</p>
+      <p class="meta">Caps applied: {{caps or none}}. Would a top studio sign this off? {{yes or no, reason}}</p>
+    </div>
+  </section>
+
+  <h2>Scorecard</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">Weight</th><th scope="col">Score</th><th scope="col">Evidence</th><th scope="col">Top fix</th></tr></thead>
+    <tbody>
+      {{rows: <tr><td>Clarity and hierarchy</td><td class="num">12</td><td class="num">7</td><td>...</td><td>...</td></tr>}}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Top ten changes</h2>
+  <ol class="top">
+    {{<li><strong>Change</strong>. Before: ... After: ... Why: ... Effort: S</li>}}
+  </ol>
+
+  <h2>Quick wins</h2>
+  <ul>{{<li>...</li>}}</ul>
+
+  <h2>What to protect</h2>
+  <ul>{{<li>...</li>}}</ul>
+
+  <h2>Findings</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">ID</th><th scope="col">Sev</th><th scope="col">Dimension</th><th scope="col">Screen</th><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Why it matters</th><th scope="col">Fix</th><th scope="col">Effort</th></tr></thead>
+    <tbody>
+      {{<tr><td>F-01</td><td class="sev P0">P0</td><td>Accessibility</td><td>Checkout 375</td><td>...</td><td>...</td><td>...</td><td>...</td><td>S</td></tr>}}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Screens</h2>
+  <!-- Repeat one .shots block per audited screen. -->
+  <h3>{{Screen name}}</h3>
+  <div class="shots">
+    <figure><img src="{{pages/<screen>/shots/375-full.png}}" alt="{{Screen}} at 375 pixels wide" loading="lazy"><figcaption>{{Screen}}, 375</figcaption></figure>
+    <figure><img src="{{pages/<screen>/shots/1440-first-screen.png}}" alt="{{Screen}} first screen at 1440 pixels wide" loading="lazy"><figcaption>{{Screen}}, 1440, first screen</figcaption></figure>
+  </div>
+
+  <h2>Measurements</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Screen</th><th scope="col">Families</th><th scope="col">Sizes</th><th scope="col">Text colours</th><th scope="col">Contrast fails</th><th scope="col">Targets under 24 px</th><th scope="col">LCP ms</th><th scope="col">CLS</th><th scope="col">Slop Index</th></tr></thead>
+    <tbody>
+      {{<tr><td>Home</td><td class="num">2</td><td class="num">9</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">1800</td><td class="num">0.02</td><td class="num">4</td></tr>}}
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">From page_audit.py (metrics.json per screen) and slop_scan.py run per page. False positives checked by eye: {{list or none}}.</p>
+
+  <h2>Method and limits</h2>
+  <p>{{What was measured (page_audit, slop_scan, contrast), what was reviewed by hand (heuristics, keyboard, flows), what was not tested (logged-in areas, real users, screen readers) and the confidence of each part.}}</p>
+</main>
+</body>
+</html>

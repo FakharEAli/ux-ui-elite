@@ -1,0 +1,23 @@
+{
+  "name": "ux-ui-elite",
+  "version": "1.1.1",
+  "description": "A full UI and UX studio as a Claude Code plugin: 19 skills, 11 agents, 7 commands and measuring scripts to design, build, audit and critique interfaces at a top 0.1 percent bar. Intake questions, research, IA and flows, art direction, OKLCH colour and fluid type systems, components with every state, motion, UX writing, WCAG 2.2 accessibility, an AI-slop detector and a hard-capped scoring rubric.",
+  "author": {
+    "name": "FakharEAli",
+    "url": "https://github.com/FakharEAli"
+  },
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "audit",
+    "accessibility",
+    "design-system",
+    "anti-slop",
+    "critique",
+    "frontend"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/FakharEAli/ux-ui-elite",
+  "repository": "https://github.com/FakharEAli/ux-ui-elite"
+}

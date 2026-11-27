@@ -1,0 +1,8 @@
+calibration/linear.app.html      index 7 [] [('slop-copy', 4)]
+calibration/rauno.me.html        index 15 [] [('zoom-disabled', 1), ('glass-panel', 3)]
+calibration/stripe.com.html      index 23 [] [('slop-copy', 5), ('fake-stats', 2), ('em-dash-copy', 12), ('sparkle-ai', 1)]
+calibration/vercel.com.html      index 70 [] [('outline-none', 17), ('zoom-disabled', 2), ('aurora-blob', 6), ('new-pill-badge', 5), ('huge-radius', 3)]
+calibration/www.gov.uk.html      index 5 [] [('template-slogan', 1)]
+fixtures/slop.tsx                index 100 ['classic-saas-template', 'dark-ai-tool'] [('purple-gradient', 1), ('gradient-text', 1), ('aurora-blob', 1), ('outline-none', 1), ('fake-people', 1)]
+fixtures/slop.html               index 81 ['dark-ai-tool'] [('zoom-disabled', 1), ('gradient-text', 1), ('purple-gradient-css', 1), ('emoji-ui', 2), ('neon-glow', 1)]
+fixtures/clean.html              index 0 [] []

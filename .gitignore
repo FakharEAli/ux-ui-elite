@@ -1,0 +1,10 @@
+# Third-party content kept local only
+research/raw/
+tests/calibration/*.html
+tests/e2e/*/html/
+tests/e2e/*.log
+# Generated and caches
+.ruff_cache/
+__pycache__/
+*.pyc
+.DS_Store
